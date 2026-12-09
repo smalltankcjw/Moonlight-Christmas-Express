@@ -41,3 +41,7 @@ button:focus-visible,.brand:focus-visible{outline:2px solid #fff6dc;outline-offs
 @keyframes appear{from{opacity:0}to{opacity:1}}
 @media(max-width:490px){.top{padding:23px 19px}.stage{gap:21px}.card{aspect-ratio:1.3}.corner{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.sleigh{opacity:1;width:39%;left:5%;top:5%}.greeting{opacity:1;top:60%}}
+.carol-link{color:var(--gold);font-size:1rem;text-underline-offset:.2em}
+.carol-link span{font-size:.88em}
+.carol-link:hover{color:var(--cream)}
+.carol-link:focus-visible{outline:2px solid var(--cream);outline-offset:5px}

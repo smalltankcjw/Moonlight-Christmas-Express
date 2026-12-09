@@ -76,6 +76,11 @@ export default function CardPage() {
             <button type="button" className="primary" onClick={toggleAudio} aria-pressed={playing}>{playing ? 'Pause Santa' : 'Hear Santa'}</button>
           </> : <button type="button" ref={opener} className="primary" onClick={toggleCard}><span aria-hidden="true">✦</span> Open card</button>}
         </div>
+      {open && (
+        <a className="carol-link" href="https://www.youtube.com/watch?v=yCptBphqkwU" target="_blank" rel="noopener noreferrer">
+          Listen to Jingle Bells <span>(YouTube)</span>
+        </a>
+      )}
       </div>
       <audio ref={player} src="./art/voice.wav" preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
     </main>
