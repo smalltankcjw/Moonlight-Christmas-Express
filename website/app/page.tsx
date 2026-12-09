@@ -138,7 +138,9 @@ export default function CardPage() {
               <div className="greeting" role="status">
                 <span className="small-star" aria-hidden="true">✦</span>
                 <p>Merry Christmas!</p>
-                <p>Happy New Year!</p>
+                <p className="new-year-greeting">Happy New Year!</p>
+                <p className="personal-greeting">I miss you a lot.</p>
+                <p className="personal-greeting">Hope to travel with you soon.</p>
               </div>
             </>}
           </div>

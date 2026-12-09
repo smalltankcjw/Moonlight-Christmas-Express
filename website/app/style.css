@@ -25,7 +25,10 @@ h1{font-weight:400;letter-spacing:-.045em;font-size:clamp(2.25rem,8.2vw,6rem);li
 .sleigh{position:absolute;width:55%;height:auto;left:0;top:19%;opacity:0;animation:fly 4.5s .78s linear both;filter:drop-shadow(0 4px 12px #070517a0)}
 .greeting{position:absolute;left:50%;top:46%;width:max-content;max-width:88%;transform:translate(-50%,-50%);text-align:center;padding:clamp(10px,2.5vw,24px) clamp(17px,4vw,38px);background:#10172deb;border:1px solid #f0ce8e9c;border-radius:8px;opacity:0;animation:appear .6s 4.05s both;box-shadow:0 4px 30px #04051680}
 .greeting p{font-family:Georgia,system-ui,serif;font-size:clamp(1.1rem,3.8vw,2rem);margin:.26em 0;line-height:1.22;animation:appear .65s 4.2s both}
-.greeting p:last-child{color:var(--gold);animation-delay:4.85s}
+.greeting .new-year-greeting{color:var(--gold);animation-delay:4.85s}
+.greeting .personal-greeting{font-size:clamp(1rem,2.7vw,1.25rem);animation-delay:5.5s}
+.greeting .new-year-greeting + .personal-greeting{margin-top:.6em}
+.greeting .personal-greeting:last-child{animation-delay:6.15s}
 .small-star{color:var(--gold)}
 .controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 button{font:600 1rem/1.2 system-ui,sans-serif;border-radius:999px;padding:13px 22px;cursor:pointer;min-height:46px}
