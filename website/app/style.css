@@ -1,14 +1,14 @@
 :root{color-scheme:dark;--gold:#edce92;--cream:#fff1d5;--ink:#120c15}
 *{box-sizing:border-box}
 body{margin:0;background:#0b1326;color:var(--cream);font-family:system-ui,sans-serif}
-.scene{position:relative;isolation:isolate;min-height:100svh;display:grid;grid-template-rows:auto 1fr;overflow:hidden;background:linear-gradient(180deg,#080f21a0 1%,#0b10243d 42%,#070a1870 78%,#080a16f2 100%),url('/art/village.png') center 58%/cover no-repeat}
+.scene{position:relative;isolation:isolate;min-height:100svh;display:grid;grid-template-rows:auto 1fr;overflow:hidden;background:linear-gradient(180deg,#080f21a0 1%,#0b10243d 42%,#070a1870 78%,#080a16f2 100%),url('/art/winter-night.webp') 58% 56%/cover no-repeat}
 .top{width:100%;max-width:1440px;margin:auto;padding:29px clamp(20px,5vw,78px);position:relative;z-index:2}
 .brand{color:var(--cream);font-family:Georgia,serif;text-decoration:none;font-size:clamp(1rem,2vw,1.18rem);letter-spacing:.065em}
 .brand span{color:var(--gold);padding-right:.55em}
 .stage{z-index:1;align-self:center;display:grid;justify-items:center;gap:26px;padding:18px 16px 48px}
 .card{width:min(720px,90vw);aspect-ratio:1.62;position:relative;perspective:1200px;border:1px solid #f3ca87aa;border-radius:9px;box-shadow:0 26px 65px #02030ac9,0 0 0 4px #150e1e90;background:#191126}
 .inside,.cover{position:absolute;inset:0;border-radius:8px}
-.inside{overflow:hidden;visibility:hidden;background:url('/art/village.png') center/cover no-repeat}
+.inside{overflow:hidden;visibility:hidden;background:url('/art/winter-night.webp') center/cover no-repeat}
 .open .inside{visibility:visible}
 .cover{z-index:2;transform-origin:center top;transition:transform 1.05s cubic-bezier(.68,.02,.24,1),visibility 0s 0s;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#8f2a42,#50162b 65%,#380e22);border:1px solid #fff0b276;box-shadow:inset 0 0 54px #260918a8}
 .open .cover{transform:rotateX(104deg);visibility:hidden;transition-delay:0s,1.05s;pointer-events:none}
