@@ -176,7 +176,7 @@ export default function CardPage() {
           </div>
         )}
       </div>
-      <audio ref={player} src="./art/voice.wav" preload="none" onPlay={() => updateSantaPlayback(true)} onPause={() => updateSantaPlayback(false)} onEnded={() => updateSantaPlayback(false)} />
+      <audio ref={player} src="./art/santa-greeting.wav" preload="none" onPlay={() => updateSantaPlayback(true)} onPause={() => updateSantaPlayback(false)} onEnded={() => updateSantaPlayback(false)} />
       <audio ref={music} src={'./art/' + carols[0].file} preload="none" onPlay={() => setMusicPlaying(true)} onPause={() => setMusicPlaying(false)} onEnded={playNextCarol} />
     </main>
   );
