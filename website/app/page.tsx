@@ -26,6 +26,12 @@ const carols = [
   { file: 'silent-night.wav', title: 'Silent Night' },
   { file: 'deck-the-halls.wav', title: 'Deck the Halls' },
   { file: 'we-wish-you-a-merry-christmas.wav', title: 'We Wish You a Merry Christmas' },
+  { file: 'o-christmas-tree.wav', title: 'O Christmas Tree' },
+  { file: 'joy-to-the-world.wav', title: 'Joy to the World' },
+  { file: 'the-first-noel.wav', title: 'The First Noel' },
+  { file: 'o-come-all-ye-faithful.wav', title: 'O Come, All Ye Faithful' },
+  { file: 'hark-the-herald-angels-sing.wav', title: 'Hark! The Herald Angels Sing' },
+  { file: 'angels-we-have-heard-on-high.wav', title: 'Angels We Have Heard on High' },
 ];
 
 const snow = Array.from({ length: 42 }, (_, i) => ({
@@ -92,6 +98,12 @@ export default function CardPage() {
     setSelectedCarol(file);
     carol.src = './art/' + file;
     void carol.play().catch(() => setMusicPlaying(false));
+  }
+
+  function playNextCarol() {
+    if (!open) return;
+    const index = carols.findIndex(({ file }) => file === selectedCarol);
+    chooseCarol(carols[(index + 1) % carols.length].file);
   }
 
   function updateSantaPlayback(active: boolean) {
@@ -163,7 +175,7 @@ export default function CardPage() {
         )}
       </div>
       <audio ref={player} src="./art/voice.wav" preload="none" onPlay={() => updateSantaPlayback(true)} onPause={() => updateSantaPlayback(false)} onEnded={() => updateSantaPlayback(false)} />
-      <audio ref={music} src={'./art/' + carols[0].file} preload="none" loop onPlay={() => setMusicPlaying(true)} onPause={() => setMusicPlaying(false)} />
+      <audio ref={music} src={'./art/' + carols[0].file} preload="none" onPlay={() => setMusicPlaying(true)} onPause={() => setMusicPlaying(false)} onEnded={playNextCarol} />
     </main>
   );
 }
