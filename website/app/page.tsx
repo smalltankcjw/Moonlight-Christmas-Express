@@ -1,6 +1,25 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
+
+const backdrops = [
+  'alpine-village',
+  'frozen-lake',
+  'northern-lights',
+  'forest-cottage',
+  'winter-harbor',
+  'old-town-square',
+  'moonlit-bridge',
+  'mountain-railway',
+  'winter-lighthouse',
+  'snowy-orchard',
+];
+
+function randomBackdrop(previous?: string) {
+  const options = backdrops.filter((backdrop) => backdrop !== previous);
+  return options[Math.floor(Math.random() * options.length)];
+}
 
 const carols = [
   { file: 'jingle-bells.wav', title: 'Jingle Bells' },
@@ -19,6 +38,7 @@ const snow = Array.from({ length: 42 }, (_, i) => ({
 
 export default function CardPage() {
   const [open, setOpen] = useState(false);
+  const [backdrop, setBackdrop] = useState(backdrops[0]);
   const [playing, setPlaying] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [selectedCarol, setSelectedCarol] = useState(carols[0].file);
@@ -29,10 +49,15 @@ export default function CardPage() {
   const hasInteracted = useRef(false);
 
   useEffect(() => {
+    setBackdrop(randomBackdrop());
+  }, []);
+
+  useEffect(() => {
     if (hasInteracted.current) (open ? replay : opener).current?.focus();
   }, [open]);
 
   function toggleCard() {
+    if (!open && hasInteracted.current) setBackdrop(randomBackdrop(backdrop));
     hasInteracted.current = true;
     setOpen(!open);
     const carol = music.current;
@@ -85,7 +110,10 @@ export default function CardPage() {
   }
 
   return (
-    <main className={open ? 'scene open' : 'scene'}>
+    <main
+      className={open ? 'scene open' : 'scene'}
+      style={{ '--card-backdrop': `url("/art/winter-cards/${backdrop}.webp")` } as CSSProperties}
+    >
       <header className="top"><a className="brand" href="./"><span aria-hidden="true">✦</span> Moonlight Christmas Express</a></header>
       <div className="snow" aria-hidden="true">{snow.map((style, i) => <i key={i} style={style} />)}</div>
       <div className="stage">
