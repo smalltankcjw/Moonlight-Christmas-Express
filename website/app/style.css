@@ -45,3 +45,7 @@ button:focus-visible,.brand:focus-visible{outline:2px solid #fff6dc;outline-offs
 .carol-link span{font-size:.88em}
 .carol-link:hover{color:var(--cream)}
 .carol-link:focus-visible{outline:2px solid var(--cream);outline-offset:5px}
+.carol-options{display:grid;justify-items:center;gap:12px}
+.carol-options label{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;color:var(--cream)}
+.carol-options select{max-width:100%;border:1px solid #edce929e;border-radius:8px;background:#111a30;color:var(--cream);font:inherit;padding:8px 10px}
+.carol-options select:focus-visible{outline:2px solid var(--cream);outline-offset:4px}

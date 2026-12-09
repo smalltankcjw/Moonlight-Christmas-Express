@@ -2,6 +2,13 @@
 
 import { useEffect, useRef, useState } from 'react';
 
+const carols = [
+  { file: 'jingle-bells.wav', title: 'Jingle Bells' },
+  { file: 'silent-night.wav', title: 'Silent Night' },
+  { file: 'deck-the-halls.wav', title: 'Deck the Halls' },
+  { file: 'we-wish-you-a-merry-christmas.wav', title: 'We Wish You a Merry Christmas' },
+];
+
 const snow = Array.from({ length: 42 }, (_, i) => ({
   left: ((i * 7919) % 1000) / 10 + '%',
   top: ((i * 233) % 710) / 10 + '%',
@@ -14,6 +21,7 @@ export default function CardPage() {
   const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
+  const [selectedCarol, setSelectedCarol] = useState(carols[0].file);
   const player = useRef<HTMLAudioElement>(null);
   const music = useRef<HTMLAudioElement>(null);
   const replay = useRef<HTMLButtonElement>(null);
@@ -50,6 +58,15 @@ export default function CardPage() {
     } else {
       carol.pause();
     }
+  }
+
+  function chooseCarol(file: string) {
+    const carol = music.current;
+    if (!carol || file === selectedCarol) return;
+
+    setSelectedCarol(file);
+    carol.src = './art/' + file;
+    void carol.play().catch(() => setMusicPlaying(false));
   }
 
   function updateSantaPlayback(active: boolean) {
@@ -104,13 +121,21 @@ export default function CardPage() {
           </> : <button type="button" ref={opener} className="primary" onClick={toggleCard}><span aria-hidden="true">✦</span> Open card</button>}
         </div>
         {open && (
-          <a className="carol-link" href="https://www.youtube.com/watch?v=yCptBphqkwU" target="_blank" rel="noopener noreferrer">
-            Listen to Jingle Bells <span>(YouTube)</span>
-          </a>
+          <div className="carol-options">
+            <label>
+              <span>Background carol</span>
+              <select value={selectedCarol} onChange={(event) => chooseCarol(event.target.value)}>
+                {carols.map(({ file, title }) => <option key={file} value={file}>{title}</option>)}
+              </select>
+            </label>
+            <a className="carol-link" href="https://www.youtube.com/watch?v=yCptBphqkwU" target="_blank" rel="noopener noreferrer">
+              Listen to Jingle Bells <span>(YouTube)</span>
+            </a>
+          </div>
         )}
       </div>
       <audio ref={player} src="./art/voice.wav" preload="none" onPlay={() => updateSantaPlayback(true)} onPause={() => updateSantaPlayback(false)} onEnded={() => updateSantaPlayback(false)} />
-      <audio ref={music} src="./art/jingle-bells.wav" preload="none" loop onPlay={() => setMusicPlaying(true)} onPause={() => setMusicPlaying(false)} />
+      <audio ref={music} src={'./art/' + carols[0].file} preload="none" loop onPlay={() => setMusicPlaying(true)} onPause={() => setMusicPlaying(false)} />
     </main>
   );
 }
