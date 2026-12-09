@@ -13,7 +13,9 @@ const snow = Array.from({ length: 42 }, (_, i) => ({
 export default function CardPage() {
   const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [musicPlaying, setMusicPlaying] = useState(false);
   const player = useRef<HTMLAudioElement>(null);
+  const music = useRef<HTMLAudioElement>(null);
   const replay = useRef<HTMLButtonElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const hasInteracted = useRef(false);
@@ -25,10 +27,34 @@ export default function CardPage() {
   function toggleCard() {
     hasInteracted.current = true;
     setOpen(!open);
-    if (open && player.current) {
-      player.current.pause();
-      player.current.currentTime = 0;
+    const carol = music.current;
+    if (open) {
+      for (const audio of [player.current, carol]) {
+        if (!audio) continue;
+        audio.pause();
+        audio.currentTime = 0;
+      }
+      return;
     }
+    if (carol) {
+      carol.volume = 0.26;
+      void carol.play().catch(() => setMusicPlaying(false));
+    }
+  }
+
+  function toggleMusic() {
+    const carol = music.current;
+    if (!carol) return;
+    if (carol.paused) {
+      void carol.play().catch(() => setMusicPlaying(false));
+    } else {
+      carol.pause();
+    }
+  }
+
+  function updateSantaPlayback(active: boolean) {
+    setPlaying(active);
+    if (music.current) music.current.volume = active ? 0.09 : 0.26;
   }
 
   async function toggleAudio() {
@@ -74,15 +100,17 @@ export default function CardPage() {
           {open ? <>
             <button ref={replay} type="button" className="secondary" onClick={toggleCard}>Close card</button>
             <button type="button" className="primary" onClick={toggleAudio} aria-pressed={playing}>{playing ? 'Pause Santa' : 'Hear Santa'}</button>
+            <button type="button" className="secondary" onClick={toggleMusic}>{musicPlaying ? 'Pause carol' : 'Play carol'}</button>
           </> : <button type="button" ref={opener} className="primary" onClick={toggleCard}><span aria-hidden="true">✦</span> Open card</button>}
         </div>
-      {open && (
-        <a className="carol-link" href="https://www.youtube.com/watch?v=yCptBphqkwU" target="_blank" rel="noopener noreferrer">
-          Listen to Jingle Bells <span>(YouTube)</span>
-        </a>
-      )}
+        {open && (
+          <a className="carol-link" href="https://www.youtube.com/watch?v=yCptBphqkwU" target="_blank" rel="noopener noreferrer">
+            Listen to Jingle Bells <span>(YouTube)</span>
+          </a>
+        )}
       </div>
-      <audio ref={player} src="./art/voice.wav" preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
+      <audio ref={player} src="./art/voice.wav" preload="none" onPlay={() => updateSantaPlayback(true)} onPause={() => updateSantaPlayback(false)} onEnded={() => updateSantaPlayback(false)} />
+      <audio ref={music} src="./art/jingle-bells.wav" preload="none" loop onPlay={() => setMusicPlaying(true)} onPause={() => setMusicPlaying(false)} />
     </main>
   );
 }
