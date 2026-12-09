@@ -106,7 +106,7 @@ export default function CardPage() {
     chooseCarol(carols[(index + 1) % carols.length].file);
   }
 
-  function updateSantaPlayback(active: boolean) {
+  function updateGreetingPlayback(active: boolean) {
     setPlaying(active);
     if (music.current) music.current.volume = active ? 0.09 : 0.26;
   }
@@ -158,7 +158,7 @@ export default function CardPage() {
         <div className="controls">
           {open ? <>
             <button ref={replay} type="button" className="secondary" onClick={toggleCard}>Close card</button>
-            <button type="button" className="primary" onClick={toggleAudio} aria-pressed={playing}>{playing ? 'Pause Santa' : 'Hear Santa'}</button>
+            <button type="button" className="primary" onClick={toggleAudio} aria-pressed={playing}>{playing ? 'Pause greeting' : 'Hear greeting'}</button>
             <button type="button" className="secondary" onClick={toggleMusic}>{musicPlaying ? 'Pause carol' : 'Play carol'}</button>
           </> : <button type="button" ref={opener} className="primary" onClick={toggleCard}><span aria-hidden="true">✦</span> Open card</button>}
         </div>
@@ -176,7 +176,7 @@ export default function CardPage() {
           </div>
         )}
       </div>
-      <audio ref={player} src="./art/santa-greeting.wav" preload="none" onPlay={() => updateSantaPlayback(true)} onPause={() => updateSantaPlayback(false)} onEnded={() => updateSantaPlayback(false)} />
+      <audio ref={player} src="./art/holiday-greeting.wav" preload="none" onPlay={() => updateGreetingPlayback(true)} onPause={() => updateGreetingPlayback(false)} onEnded={() => updateGreetingPlayback(false)} />
       <audio ref={music} src={'./art/' + carols[0].file} preload="none" onPlay={() => setMusicPlaying(true)} onPause={() => setMusicPlaying(false)} onEnded={playNextCarol} />
     </main>
   );
