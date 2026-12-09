@@ -12,3 +12,7 @@ python render.py
 ```
 
 `outputs/`에 말풍선이 나오는 반복 GIF와 영어 인사 음성이 포함된 AVI가 생성됩니다.
+
+## Next.js 카드 사이트
+
+인터랙티브 웹 버전은 [website](website/)에 있습니다. 실행 방법은 [사이트 README](website/README.md)를 참고하세요.
