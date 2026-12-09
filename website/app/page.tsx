@@ -54,8 +54,8 @@ export default function CardPage() {
               <img className="sleigh" src="./art/santa-and-rudolph.png" alt="" />
               <div className="greeting" role="status">
                 <span className="small-star" aria-hidden="true">✦</span>
-                <p>메리 크리스마스!</p>
-                <p>새해 복 많이 받으세요!</p>
+                <p>Merry Christmas!</p>
+                <p>Happy New Year!</p>
               </div>
             </>}
           </div>
@@ -72,9 +72,9 @@ export default function CardPage() {
         </div>
         <div className="controls">
           {open ? <>
-            <button ref={replay} type="button" className="secondary" onClick={toggleCard}>카드 다시 닫기</button>
-            <button type="button" className="primary" onClick={toggleAudio} aria-pressed={playing}>{playing ? '산타 음성 일시정지' : '산타 음성 듣기'}</button>
-          </> : <button type="button" ref={opener} className="primary" onClick={toggleCard}><span aria-hidden="true">✦</span> 카드 열기</button>}
+            <button ref={replay} type="button" className="secondary" onClick={toggleCard}>Close card</button>
+            <button type="button" className="primary" onClick={toggleAudio} aria-pressed={playing}>{playing ? 'Pause Santa' : 'Hear Santa'}</button>
+          </> : <button type="button" ref={opener} className="primary" onClick={toggleCard}><span aria-hidden="true">✦</span> Open card</button>}
         </div>
       </div>
       <audio ref={player} src="./art/voice.wav" preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
